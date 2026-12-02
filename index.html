@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guillaume Harel</title>
+<meta name="description" content="Les outils de Skazy Formation et les projets perso de Guillaume Harel.">
+<meta name="color-scheme" content="light dark">
+<!-- La page a son propre thème sombre : on bloque les « modes nuit » forcés (Dark Reader, mode nuit de Brave iOS). -->
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="gh.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  // Thème commun aux outils de gharel.github.io : choix explicite posé avant l'affichage (clé skazy-outils:theme)
+  try { var t = JSON.parse(localStorage.getItem("skazy-outils:theme")); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+/* Neutres du socle shadcn (perso/socle/socle-shadcn.css), seuls jetons utiles ici. */
+:root {
+  --background: oklch(1 0 0);
+  --ring: oklch(0.145 0 0);
+  --contour: oklch(0 0 0 / 0.08);
+  --ombre: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px -8px oklch(0 0 0 / 0.18);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='dark'] {
+  --background: oklch(0.145 0 0);
+  --ring: oklch(0.985 0 0);
+  --contour: oklch(1 0 0 / 0.22);
+  --ombre: 0 8px 24px -8px oklch(0 0 0 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --background: oklch(0.145 0 0);
+    --ring: oklch(0.985 0 0);
+    --contour: oklch(1 0 0 / 0.22);
+    --ombre: 0 8px 24px -8px oklch(0 0 0 / 0.6);
+  }
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--background);
+}
+.titre {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.portes {
+  display: flex;
+  gap: clamp(32px, 8vw, 64px);
+  margin: 0; padding: 0; list-style: none;
+}
+.porte {
+  --taille: clamp(104px, 24vw, 144px);
+  display: block;
+  width: var(--taille);
+  height: var(--taille);
+  border-radius: var(--rayon);
+  box-shadow: 0 0 0 1px var(--contour), var(--ombre);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  animation: entree 0.7s var(--ease) both;
+}
+.porte img { display: block; width: 100%; height: 100%; }
+.porte--pro { --rayon: 22.07%; } /* rx 113 / 512 du logo Skazy Formation */
+.porte--perso { --rayon: 24%; animation-delay: 0.08s; } /* rx 24 / 100 du logo « gh. » */
+.porte:hover { transform: translateY(-4px); }
+.porte:active { transform: translateY(-1px) scale(0.98); }
+.porte:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
+
+@keyframes entree {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .porte { animation: none; transition: none; }
+  .porte:hover, .porte:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="titre">Guillaume Harel</h1>
+  <ul class="portes">
+    <li>
+      <a class="porte porte--pro" href="/pro/" title="Pro : les outils de Skazy Formation">
+        <img src="skazy-formation.svg" alt="Pro : les outils de Skazy Formation" width="144" height="144">
+      </a>
+    </li>
+    <li>
+      <a class="porte porte--perso" href="/perso/" title="Perso : mes projets">
+        <img src="gh.svg" alt="Perso : mes projets" width="144" height="144">
+      </a>
+    </li>
+  </ul>
+</main>
+</body>
+</html>
