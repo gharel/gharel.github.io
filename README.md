@@ -4,7 +4,7 @@ La racine de https://gharel.github.io : deux icônes, rien d'autre.
 
 | Icône | Lien |
 | --- | --- |
-| Skazy Formation (`skazy-formation.svg` : le logo de `design-skazy/assets/logo-white-color.png`, en vectoriel, sur une tuile anthracite `#1f1f24`) | https://gharel.github.io/pro/ |
+| Skazy Formation (`skazy-formation.svg` : le logo de `design-skazy/assets/logo-color.png`, en vectoriel, sur une tuile blanche) | https://gharel.github.io/pro/ |
 | « gh. » (`gh.svg`, copie de `perso/socle/icones/gh.svg`) | https://gharel.github.io/perso/ |
 
 - Une seule page HTML, sans dépendance : pas de police, pas de script autre que la lecture du thème.
