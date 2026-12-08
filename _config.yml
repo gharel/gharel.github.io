@@ -1,0 +1,4 @@
+# Fichiers du dépôt qui ne sont pas publiés sur GitHub Pages.
+exclude:
+  - AGENTS.md
+  - README.md

@@ -13,3 +13,7 @@ La racine de https://gharel.github.io : deux icônes, rien d'autre.
 - Les pages `/pro/` et `/perso/` sont servies par leurs propres dépôts (`gharel/pro`, `gharel/perso`) ; ce dépôt ne publie que la racine.
 
 Publication : GitHub Pages depuis la branche `main`, dossier racine.
+
+## Règles pour les agents de code
+
+[`AGENTS.md`](AGENTS.md) : les règles globales communes à tous mes projets (export de mon `CLAUDE.md` global). Lisible dans le dépôt seulement : `_config.yml` l’exclut de GitHub Pages.
