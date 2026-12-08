@@ -1,6 +1,6 @@
 # AGENTS.md : règles globales de gharel
 
-Consignes communes à tous les projets, pour les agents de code (Claude Code, Codex, Copilot…). Export du `CLAUDE.md` global ; les consignes propres à un projet sont dans son propre `AGENTS.md`, et les demandes explicites de l’\utilisateur priment.
+Consignes communes à tous les projets, pour les agents de code (Claude Code, Codex, Copilot…). Export du `CLAUDE.md` global ; les consignes propres à un projet sont dans son propre `AGENTS.md`, et les demandes explicites de l’utilisateur priment.
 
 - **Pas de pull request sans demande explicite**, dans tous les projets : par défaut, committer et pousser directement sur la branche principale ; n'ouvrir une PR que si l'utilisateur la demande.
 - **À la fin de chaque tâche, toujours proposer la suite**, dans tous les projets, sans que l'utilisateur ait à le redemander : selon ce qui s'applique, demander s'il faut committer, pousser, fusionner, déployer, publier une version, puis nettoyer la branche et le worktree.
