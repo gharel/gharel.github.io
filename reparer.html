@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réparer une appli · Guillaume Harel</title>
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<meta name="robots" content="noindex">
+<link rel="icon" href="gh.svg" type="image/svg+xml">
+<style>
+  body { font: 16px/1.5 Inter, system-ui, -apple-system, sans-serif; max-width: 34rem; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; }
+  p { margin: 0 0 16px; }
+  button, a.bouton { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 0; font: inherit; font-weight: 600; background: #171717; color: #fff; text-decoration: none; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button, a.bouton { background: #f5f5f5; color: #171717; } }
+  ul { padding-left: 20px; }
+  #etat { min-height: 1.5em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Réparer une appli bloquée</h1>
+  <p>Si une appli (Motifs, Quiz, Hometastic…) reste sur un écran vide après une mise à jour, c’est souvent une ancienne version gardée pour le hors-ligne. Ce bouton efface seulement ces copies : <strong>vos données (motifs, frises, carnet, réglages, foyer…) restent sur l’appareil</strong>.</p>
+  <p><button type="button" id="reparer">Effacer les anciennes versions</button></p>
+  <p id="etat" role="status"></p>
+  <ul id="liens" hidden>
+    <li><a href="motifs/">Rouvrir Motifs</a></li>
+    <li><a href="./">Toutes les applis</a></li>
+  </ul>
+</main>
+<script>
+  // Supprime les service workers et le Cache Storage de gharel.github.io, jamais IndexedDB ni localStorage.
+  document.getElementById("reparer").addEventListener("click", async function () {
+    var etat = document.getElementById("etat");
+    etat.textContent = "Nettoyage…";
+    try {
+      var n = 0, c = 0;
+      if (navigator.serviceWorker) {
+        var rs = await navigator.serviceWorker.getRegistrations();
+        for (var r of rs) { if (await r.unregister()) n++; }
+      }
+      if (window.caches) {
+        var ks = await caches.keys();
+        for (var k of ks) { if (await caches.delete(k)) c++; }
+      }
+      etat.textContent = n + " ancienne(s) version(s) et " + c + " copie(s) effacées. Vos données n’ont pas bougé : rouvrez l’appli.";
+      document.getElementById("liens").hidden = false;
+    } catch (e) {
+      etat.textContent = "Le nettoyage a échoué : " + e.message;
+    }
+  });
+</script>
+</body>
+</html>
